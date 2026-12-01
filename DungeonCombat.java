@@ -25,14 +25,14 @@ public class DungeonCombat {
         hardMode = true;
 
         for (int i = 0; i < monsterHP.length; i++) {
-            monsterHP[i] = monsterHP[i] + 6;
+            monsterHP[i] += 6;
         }
     }
 
     // Find a monster's index using its position.
     static int findMonster(int r, int c) {
         for (int i = 0; i < monsterRows.length; i++) {
-            if (monsterRows[i] == r && monsterColumns[i] == c) {
+            if (monsterRows[i] == r && monsterColumns[i] == c &&  monsterHP[i] > 0) {
                 return i;
             }
         }
@@ -41,6 +41,9 @@ public class DungeonCombat {
 
     // Fight a monster or run away.
     static boolean fight(int monster) {
+        if (monster < 0 || monster >= monsterNames.length || monsterHP[monster] <= 0){
+            return false;}
+        
         while (DungeonQuest.hp > 0 && monsterHP[monster] > 0) {
             System.out.println(monsterNames[monster]
                     + " | Monster HP " + monsterHP[monster]);
@@ -60,7 +63,7 @@ public class DungeonCombat {
 
             // Player attack: random damage from 3 to 5.
             int hit = 3 + (int) (Math.random() * 3);
-            monsterHP[monster] = monsterHP[monster] - hit;
+            monsterHP[monster] -= hit;
             System.out.println("You hit for " + hit + ".");
 
             if (monsterHP[monster] <= 0) {
@@ -70,17 +73,10 @@ public class DungeonCombat {
 
             // The living monster attacks back.
             int damage = enemyDamage(monster);
-            DungeonQuest.hp = DungeonQuest.hp - damage;
-
-            if (DungeonQuest.hp < 0) {
-                DungeonQuest.hp = 0;
-            }
+            DungeonQuest.hp = Math.max(0, DungeonQuest.hp - damage);
 
             System.out.println("The monster hits for " + damage + ".");
-        }
-
-        return false;
-    }
+    
 
     // Calculate the monster attack damage.
     static int enemyDamage(int monster) {
