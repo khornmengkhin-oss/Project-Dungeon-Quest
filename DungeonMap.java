@@ -3,15 +3,12 @@
  * Assigned team member: San Seavy
  * Responsibility: Dungeon map, player movement, tile interactions
  */
-
 public class DungeonMap {
-
     static int row = 1;
     static int column = 1;
     static int keys = 0;
     static int steps = 0;
-    static boolean escaped = false;
-
+    static boolean escaped = false; 
     // The dungeon map. Each string represents one row.
     static char[][] map = {
         "##########".toCharArray(),
@@ -25,23 +22,55 @@ public class DungeonMap {
         "#......BK#".toCharArray(),
         "##########".toCharArray()
     };
-
     // Display the map and player.
     static void showMap() {
         System.out.println();
-
         for (int r = 0; r < map.length; r++) {
             for (int c = 0; c < map[r].length; c++) {
                 if (r == row && c == column) {
                     System.out.print('@');
                 } else {
                     System.out.print(map[r][c]);
-                }
+                } }
+            System.out.println(); }
+        DungeonQuest.showStatus(); 
+    } 
+        // Move players 
+        static void move(String action) {
+            int nextRow = row;
+            int nextColumn = column;
+            if (action.equals("W")) {
+                nextRow--;
+            } else if (action.equals("S")) {
+                nextRow++;
+            } else if (action.equals("A")) {
+                nextColumn--;
+            } else if (action.equals("D")) {
+                nextColumn++;
             }
-            System.out.println();
+            // prevent movement 
+            char tile = map[nextRow][nextColumn];
+            if (tile == '#') {
+                System.out.println("A wall blocks the way.");
+                return;
+            }
+            if ( tile == 'E' && keys == 0) {
+                System.out.println("The floodgate is locked. Find K first.");
+                return;
+            }
+            //Fight against monster 
+            if (tile == 'M' || tile == 'B') {
+                int monster = DungeonCombat.findMonster(nextRow, nextColumn);
+                boolean won = DungeonCombat.fight(monster);
+            if (!won) {
+                return;
+            }        
         }
+        // position
+        row = nextRow; 
+        column = nextColumn;
+        steps++;
 
-        DungeonQuest.showStatus();
+        enterTile(tile); 
     }
-
-   
+}
