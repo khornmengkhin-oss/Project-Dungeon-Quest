@@ -95,7 +95,10 @@ public class DungeonCombat {
             DungeonQuest.hp = Math.max(0, DungeonQuest.hp - damage);
 
             System.out.println("The monster hits for " + damage + ".");
-    
+        }
+
+        return false;
+    }
 
     // Calculate the monster attack damage.
     static int enemyDamage(int monster) {
