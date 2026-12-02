@@ -73,4 +73,19 @@ public class DungeonMap {
 
         enterTile(tile); 
     }
+    // Collect items
+    static void enterTile(char tile) {
+        if (tile == 'P') {
+            DungeonQuest.potions++;
+            System.out.println("You picked up a potion. Press P to drink it.");
+        } else if (tile == 'K') {
+            keys++;
+             System.out.println("You found the brass key. Return to E.");
+        } else if (tile == 'E') {
+            escaped = true;
+        }
+        if (tile == 'P' || tile == 'K' || tile == 'M' || tile == 'B') {
+            map[row][column] = '.';
+        }
+    }
 }
