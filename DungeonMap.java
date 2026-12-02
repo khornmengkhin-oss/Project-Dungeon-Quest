@@ -70,7 +70,6 @@ public class DungeonMap {
         row = nextRow; 
         column = nextColumn;
         steps++;
-
         enterTile(tile); 
     }
     // Collect items
