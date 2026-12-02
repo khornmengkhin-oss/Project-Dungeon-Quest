@@ -29,6 +29,7 @@ public class DungeonCombat {
         }
     }
 
+
     // Find a monster's index using its position.
     static int findMonster(int r, int c) {
         for (int i = 0; i < monsterRows.length; i++) {
@@ -39,8 +40,26 @@ public class DungeonCombat {
         return -1;
     }
 
+    //Monster informatin display
+    static void printMonsterInfo(int monster){
+        switch(monster){
+            case 0:
+                System.out.println("Encountered: Clay Hound (Lowland Beast)");
+                break;
+            case 1:
+                System.out.println("Encountered: Cave Bat (Cavern Flyer)");
+                break;
+            case GUARDIAN:
+                System.out.println("Encountered: Floodgate Guadian(Dungeon Boss)");
+                break;
+            default:
+                System.out.println("Encountered: Unknown Monster");
+                break;}
+    }
+
     // Fight a monster or run away.
     static boolean fight(int monster) {
+        printMonsterInfo(monster);
         if (monster < 0 || monster >= monsterNames.length || monsterHP[monster] <= 0){
             return false;}
         
